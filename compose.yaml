@@ -1,0 +1,12 @@
+# Two local web servers to scan: one with default settings, one hardened.
+services:
+  default-web:
+    image: nginx:alpine
+  hardened-web:
+    image: nginx:alpine
+    volumes:
+      - ./lab/hardened.conf:/etc/nginx/conf.d/default.conf:ro
+  scanner:
+    build: .
+    image: headers-lab
+    depends_on: [default-web, hardened-web]
